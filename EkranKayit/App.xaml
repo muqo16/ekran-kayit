@@ -1,0 +1,5 @@
+<Application x:Class="EkranKayit.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <SolidColorBrush x:Key="Accent" Color="#E64A19"/>
+  </Application.Resources>
+</Application>

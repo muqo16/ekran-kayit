@@ -1,0 +1,49 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0/win-x64",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {},
+    ".NETCoreApp,Version=v8.0/win-x64": {
+      "EkranKayit/1.0.0": {
+        "dependencies": {
+          "ScreenRecorderLib": "6.6.0",
+          "ScreenRecorderLib.Reference": "1.0.9460.42248"
+        },
+        "runtime": {
+          "EkranKayit.dll": {}
+        }
+      },
+      "ScreenRecorderLib/6.6.0": {},
+      "ScreenRecorderLib.Reference/1.0.9460.42248": {
+        "runtime": {
+          "ScreenRecorderLib.dll": {
+            "assemblyVersion": "1.0.9460.42248",
+            "fileVersion": "6.6.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "EkranKayit/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "ScreenRecorderLib/6.6.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-u4//jvO39tRXRNqg6/1Ky+KWPmxGdBsJOfp0A1tz6jnJosozzUSYPM0eu3LzeHwZYXeBMJBhVTRLJJBM6CVNng==",
+      "path": "screenrecorderlib/6.6.0",
+      "hashPath": "screenrecorderlib.6.6.0.nupkg.sha512"
+    },
+    "ScreenRecorderLib.Reference/1.0.9460.42248": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

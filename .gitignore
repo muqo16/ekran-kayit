@@ -1,0 +1,24 @@
+## .NET and Build Output
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio / IDE
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+
+## Temporary publish test folders
+publish-alan-secimi/
+publish-kontrol-paneli/
+publish-tasarim-ekran-goruntusu/
+
+## OS Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store

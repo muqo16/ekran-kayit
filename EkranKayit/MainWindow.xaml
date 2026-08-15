@@ -1,0 +1,406 @@
+<Window x:Class="EkranKayit.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ekran Kayıt"
+        Icon="Assets/ekran-kayit.ico"
+        Width="740"
+        Height="820"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        Background="#0F131C"
+        Foreground="#E2E8F0"
+        FontFamily="Segoe UI, Inter, Arial">
+  
+  <Window.Resources>
+    <SolidColorBrush x:Key="CardBackground" Color="#181F2E"/>
+    <SolidColorBrush x:Key="CardBorder" Color="#28354A"/>
+    <SolidColorBrush x:Key="SubText" Color="#94A3B8"/>
+    <SolidColorBrush x:Key="AccentColor" Color="#E64A19"/>
+    <SolidColorBrush x:Key="AccentHover" Color="#F4511E"/>
+    <SolidColorBrush x:Key="InputBackground" Color="#0D111A"/>
+    <SolidColorBrush x:Key="InputBorder" Color="#334155"/>
+
+    <Style TargetType="GroupBox">
+      <Setter Property="BorderBrush" Value="{StaticResource CardBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Background" Value="{StaticResource CardBackground}"/>
+      <Setter Property="Padding" Value="16"/>
+      <Setter Property="Margin" Value="0,0,0,14"/>
+      <Setter Property="Foreground" Value="#F8FAFC"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+
+    <Style TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#E2E8F0"/>
+    </Style>
+
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="{StaticResource InputBackground}"/>
+      <Setter Property="Foreground" Value="#F8FAFC"/>
+      <Setter Property="BorderBrush" Value="{StaticResource InputBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="8,6"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <!-- ComboBoxItem Style -->
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="SnapsToDevicePixels" Value="True"/>
+      <Setter Property="OverridesDefaultStyle" Value="True"/>
+      <Setter Property="Foreground" Value="#F8FAFC"/>
+      <Setter Property="Background" Value="#1E293B"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBoxItem">
+            <Border x:Name="Border" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+              <ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsHighlighted" Value="True">
+                <Setter TargetName="Border" Property="Background" Value="#0284C7"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Border" Property="Background" Value="#0369A1"/>
+                <Setter Property="Foreground" Value="#FFFFFF"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Foreground" Value="#64748B"/>
+                <Setter TargetName="Border" Property="Background" Value="#0F172A"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- ComboBox ToggleButton Style -->
+    <ControlTemplate x:Key="ComboBoxToggleButton" TargetType="ToggleButton">
+      <Border x:Name="TemplateRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" SnapsToDevicePixels="True">
+        <Border x:Name="SplitBorder" Width="24" HorizontalAlignment="Right" SnapsToDevicePixels="True">
+          <Path x:Name="Arrow" Data="F1 M 0,0 L 2.667,2.667 L 5.333,0 Z" Fill="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter TargetName="TemplateRoot" Property="BorderBrush" Value="#64748B"/>
+          <Setter TargetName="Arrow" Property="Fill" Value="#FFFFFF"/>
+        </Trigger>
+        <Trigger Property="IsChecked" Value="True">
+          <Setter TargetName="TemplateRoot" Property="BorderBrush" Value="#0284C7"/>
+          <Setter TargetName="Arrow" Property="Fill" Value="#0284C7"/>
+        </Trigger>
+        <Trigger Property="IsEnabled" Value="False">
+          <Setter TargetName="TemplateRoot" Property="Background" Value="#0F131C"/>
+          <Setter TargetName="TemplateRoot" Property="BorderBrush" Value="#1E293B"/>
+          <Setter TargetName="Arrow" Property="Fill" Value="#475569"/>
+        </Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- ComboBox Main Style -->
+    <Style TargetType="ComboBox">
+      <Setter Property="SnapsToDevicePixels" Value="True"/>
+      <Setter Property="OverridesDefaultStyle" Value="True"/>
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto"/>
+      <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto"/>
+      <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+      <Setter Property="Foreground" Value="#F8FAFC"/>
+      <Setter Property="Background" Value="{StaticResource InputBackground}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource InputBorder}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ComboBox">
+            <Grid>
+              <ToggleButton x:Name="ToggleButton" Template="{StaticResource ComboBoxToggleButton}" Focusable="false" IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ClickMode="Press" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
+              <ContentPresenter x:Name="ContentSite" IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Left" TextElement.Foreground="{TemplateBinding Foreground}"/>
+              <Popup x:Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Slide">
+                <Grid x:Name="DropDown" SnapsToDevicePixels="True" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                  <Border x:Name="DropDownBorder" Background="#1E293B" BorderBrush="#334155" BorderThickness="1" CornerRadius="4" Margin="0,2,0,0">
+                    <Border.Effect>
+                      <DropShadowEffect BlurRadius="8" Direction="270" ShadowDepth="3" Opacity="0.4" Color="#000000"/>
+                    </Border.Effect>
+                    <ScrollViewer Margin="2" SnapsToDevicePixels="True">
+                      <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                    </ScrollViewer>
+                  </Border>
+                </Grid>
+              </Popup>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsEnabled" Value="false">
+                <Setter Property="Foreground" Value="#64748B"/>
+                <Setter Property="Background" Value="#0F131C"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#F8FAFC"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="FontWeight" Value="Normal"/>
+    </Style>
+
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#253147"/>
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="12,7"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontWeight" Value="Medium"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid Margin="24">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <DockPanel Margin="0,0,0,16">
+      <StackPanel>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Ellipse Width="14" Height="14" Fill="#FF3B30" Margin="0,0,10,0"/>
+          <TextBlock Text="Ekran Kayıt Stüdyosu" FontSize="24" FontWeight="Bold" Foreground="#FFFFFF"/>
+        </StackPanel>
+        <TextBlock Text="Yüksek kaliteli ekran kaydı, anlık çizim ve özelleştirilebilir kısayollar" Foreground="{StaticResource SubText}" Margin="24,4,0,0" FontSize="13"/>
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Content Sections -->
+    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+      <StackPanel>
+        
+        <!-- Kayıt & Çıktı Ayarları -->
+        <GroupBox Header="📁  Kayıt &amp; Çıktı Ayarları">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Margin="0,0,10,12">
+              <TextBlock Text="Kayıt Alanı" FontWeight="Normal" Margin="0,0,0,5" Foreground="{StaticResource SubText}"/>
+              <ComboBox x:Name="CaptureModeBox" SelectedIndex="0">
+                <ComboBoxItem Content="Tam ekran (Ana monitör)"/>
+                <ComboBoxItem Content="Seçtiğim alan (Kırpma)"/>
+              </ComboBox>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="10,0,0,12">
+              <TextBlock Text="Video Çözünürlüğü" FontWeight="Normal" Margin="0,0,0,5" Foreground="{StaticResource SubText}"/>
+              <ComboBox x:Name="ResolutionBox" SelectedIndex="0">
+                <ComboBoxItem Content="Full HD (1920 × 1080) - 30 FPS"/>
+                <ComboBoxItem Content="4K Ultra HD (3840 × 2160) - 30 FPS"/>
+              </ComboBox>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,4,0,0">
+              <TextBlock Text="Kayıt Klasörü (Videolar ve Resimler buraya kaydedilir)" FontWeight="Normal" Margin="0,0,0,5" Foreground="{StaticResource SubText}"/>
+              <DockPanel>
+                <Button Content="Aç" Click="OpenFolder_Click" DockPanel.Dock="Right" Margin="6,0,0,0" Padding="12,6" ToolTip="Kayıt klasörünü dosya gezgininde aç"/>
+                <Button Content="Klasör Seç…" Click="ChooseFolder_Click" DockPanel.Dock="Right" Margin="8,0,0,0" Padding="14,6"/>
+                <TextBox x:Name="OutputFolderBox" IsReadOnly="True"/>
+              </DockPanel>
+            </StackPanel>
+          </Grid>
+        </GroupBox>
+
+        <!-- Ses Ayarları -->
+        <GroupBox Header="🎙️  Ses Ayarları &amp; Düzeyler">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Mikrofon Bölümü -->
+            <StackPanel Margin="0,0,10,12">
+              <DockPanel>
+                <TextBlock x:Name="MicVolText" Text="%100" DockPanel.Dock="Right" Foreground="#38BDF8" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
+                <CheckBox x:Name="MicrophoneEnabledBox" Content="Mikrofonu kaydet" Checked="AudioSettingChanged" Unchecked="AudioSettingChanged"/>
+              </DockPanel>
+              <ComboBox x:Name="MicrophoneBox" Margin="0,8,0,8" IsEnabled="False"/>
+              <DockPanel Margin="0,2,0,0">
+                <TextBlock Text="Mikrofon Düzeyi" Foreground="{StaticResource SubText}" FontSize="11" VerticalAlignment="Center"/>
+                <Slider x:Name="MicVolumeSlider" Minimum="0" Maximum="100" Value="100" Margin="10,0,0,0" ValueChanged="MicVolumeSlider_ValueChanged"/>
+              </DockPanel>
+            </StackPanel>
+
+            <!-- PC Sistem Sesi Bölümü -->
+            <StackPanel Grid.Column="1" Margin="10,0,0,12">
+              <DockPanel>
+                <TextBlock x:Name="SysVolText" Text="%100" DockPanel.Dock="Right" Foreground="#38BDF8" FontWeight="Bold" FontSize="11" VerticalAlignment="Center"/>
+                <CheckBox x:Name="SystemAudioEnabledBox" Content="PC Sistem sesini kaydet" Checked="AudioSettingChanged" Unchecked="AudioSettingChanged"/>
+              </DockPanel>
+              <ComboBox x:Name="SystemAudioBox" Margin="0,8,0,8" IsEnabled="False"/>
+              <DockPanel Margin="0,2,0,0">
+                <TextBlock Text="Sistem Düzeyi" Foreground="{StaticResource SubText}" FontSize="11" VerticalAlignment="Center"/>
+                <Slider x:Name="SysVolumeSlider" Minimum="0" Maximum="100" Value="100" Margin="10,0,0,0" ValueChanged="SysVolumeSlider_ValueChanged"/>
+              </DockPanel>
+            </StackPanel>
+
+            <!-- Kalite ve Kanal Seçenekleri -->
+            <Grid Grid.Row="1" Grid.ColumnSpan="2" Margin="0,4,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <StackPanel Margin="0,0,10,0">
+                <TextBlock Text="Ses Kalitesi (Bitrate)" Foreground="{StaticResource SubText}" FontSize="11" Margin="0,0,0,4"/>
+                <ComboBox x:Name="AudioQualityBox" SelectedIndex="0">
+                  <ComboBoxItem Content="Yüksek Kalite (192 kbps)"/>
+                  <ComboBoxItem Content="Dengeli (160 kbps)"/>
+                  <ComboBoxItem Content="Standart (128 kbps)"/>
+                  <ComboBoxItem Content="Hafif (96 kbps)"/>
+                </ComboBox>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                <TextBlock Text="Ses Kanalı" Foreground="{StaticResource SubText}" FontSize="11" Margin="0,0,0,4"/>
+                <ComboBox x:Name="AudioChannelsBox" SelectedIndex="0">
+                  <ComboBoxItem Content="Stereo (2 Kanal - Çift Yönlü)"/>
+                  <ComboBoxItem Content="Mono (1 Kanal - Tek Yönlü)"/>
+                </ComboBox>
+              </StackPanel>
+            </Grid>
+          </Grid>
+        </GroupBox>
+
+        <!-- Geçici Kalem -->
+        <GroupBox Header="✏️  Geçici Kalem &amp; Vurgulama">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Margin="0,0,10,0">
+              <TextBlock Text="Sol tık uzun basma süresi" FontWeight="Normal" Foreground="{StaticResource SubText}"/>
+              <ComboBox x:Name="HoldSecondsBox" SelectedIndex="3" Margin="0,5,0,10">
+                <ComboBoxItem Content="1 saniye basılı tutunca"/>
+                <ComboBoxItem Content="2 saniye basılı tutunca"/>
+                <ComboBoxItem Content="3 saniye basılı tutunca"/>
+                <ComboBoxItem Content="4 saniye basılı tutunca"/>
+                <ComboBoxItem Content="5 saniye basılı tutunca"/>
+              </ComboBox>
+
+              <TextBlock Text="Çizimin kaybolma süresi" FontWeight="Normal" Foreground="{StaticResource SubText}"/>
+              <ComboBox x:Name="FadeSecondsBox" SelectedIndex="2" Margin="0,5,0,0">
+                <ComboBoxItem Content="1 saniye sonra"/>
+                <ComboBoxItem Content="2 saniye sonra"/>
+                <ComboBoxItem Content="3 saniye sonra"/>
+                <ComboBoxItem Content="5 saniye sonra"/>
+                <ComboBoxItem Content="10 saniye sonra"/>
+              </ComboBox>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Margin="10,0,0,0">
+              <TextBlock Text="Kalem rengi" FontWeight="Normal" Foreground="{StaticResource SubText}"/>
+              <ComboBox x:Name="ColorBox" SelectedIndex="0" Margin="0,5,0,10">
+                <ComboBoxItem Content="Kırmızı" Tag="#E53935"/>
+                <ComboBoxItem Content="Sarı" Tag="#FDD835"/>
+                <ComboBoxItem Content="Mavi" Tag="#1E88E5"/>
+                <ComboBoxItem Content="Yeşil" Tag="#43A047"/>
+                <ComboBoxItem Content="Beyaz" Tag="#FFFFFF"/>
+                <ComboBoxItem Content="Turuncu" Tag="#FB8C00"/>
+              </ComboBox>
+
+              <TextBlock Text="Kalem kalınlığı" FontWeight="Normal" Foreground="{StaticResource SubText}"/>
+              <ComboBox x:Name="ThicknessBox" SelectedIndex="1" Margin="0,5,0,0">
+                <ComboBoxItem Content="İnce (4 px)" Tag="4"/>
+                <ComboBoxItem Content="Orta (8 px)" Tag="8"/>
+                <ComboBoxItem Content="Kalın (14 px)" Tag="14"/>
+                <ComboBoxItem Content="Çok Kalın (20 px)" Tag="20"/>
+              </ComboBox>
+            </StackPanel>
+          </Grid>
+        </GroupBox>
+
+        <!-- Dinamik Kısayol Tuşları -->
+        <GroupBox Header="⌨️  Dinamik Kısayol Tuşları">
+          <StackPanel>
+            <TextBlock Text="Kutuya tıklayıp klavyenizden istediğiniz tuşlara basarak kısayolu otomatik belirleyebilirsiniz." Foreground="{StaticResource SubText}" Margin="0,0,0,12" FontSize="12"/>
+
+            <Grid Margin="0,0,0,10">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+              </Grid.RowDefinitions>
+
+              <!-- Kaydı Başlat -->
+              <StackPanel Margin="0,0,10,10">
+                <TextBlock Text="Kaydı Başlat" FontWeight="Normal" Foreground="{StaticResource SubText}"/>
+                <TextBox x:Name="StartHotkeyBox" Margin="0,4,0,0" PreviewKeyDown="Hotkey_PreviewKeyDown" ToolTip="Kısayolu değiştirmek için tıklayıp tuşlara basın"/>
+              </StackPanel>
+
+              <!-- Kaydı Durdur -->
+              <StackPanel Grid.Column="1" Margin="10,0,0,10">
+                <TextBlock Text="Kaydı Durdur" FontWeight="Normal" Foreground="{StaticResource SubText}"/>
+                <TextBox x:Name="StopHotkeyBox" Margin="0,4,0,0" PreviewKeyDown="Hotkey_PreviewKeyDown" ToolTip="Kısayolu değiştirmek için tıklayıp tuşlara basın"/>
+              </StackPanel>
+
+              <!-- Duraklat / Devam Et -->
+              <StackPanel Grid.Row="1" Margin="0,0,10,10">
+                <TextBlock Text="Kaydı Duraklat / Sürdür" FontWeight="Normal" Foreground="{StaticResource SubText}"/>
+                <TextBox x:Name="PauseHotkeyBox" Margin="0,4,0,0" PreviewKeyDown="Hotkey_PreviewKeyDown" ToolTip="Kısayolu değiştirmek için tıklayıp tuşlara basın"/>
+              </StackPanel>
+
+              <!-- Tam Ekran Görüntüsü -->
+              <StackPanel Grid.Row="1" Grid.Column="1" Margin="10,0,0,10">
+                <TextBlock Text="Tam Ekran Görüntüsü Al" FontWeight="Normal" Foreground="{StaticResource SubText}"/>
+                <TextBox x:Name="ScreenshotHotkeyBox" Margin="0,4,0,0" PreviewKeyDown="Hotkey_PreviewKeyDown" ToolTip="Kısayolu değiştirmek için tıklayıp tuşlara basın"/>
+              </StackPanel>
+
+              <!-- Alan Seçerek Görüntü Al -->
+              <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,0,0,6">
+                <TextBlock Text="Alan Seçerek Ekran Görüntüsü Al" FontWeight="Normal" Foreground="{StaticResource SubText}"/>
+                <TextBox x:Name="RegionScreenshotHotkeyBox" Margin="0,4,0,0" PreviewKeyDown="Hotkey_PreviewKeyDown" ToolTip="Kısayolu değiştirmek için tıklayıp tuşlara basın"/>
+              </StackPanel>
+            </Grid>
+
+            <DockPanel Margin="0,6,0,0">
+              <Button Content="Varsayılan Kısayolları Yükle" Click="ResetHotkeys_Click" DockPanel.Dock="Left" Background="#1E293B"/>
+              <Button Content="✓ Kısayolları Kaydet &amp; Uygula" Click="ApplyHotkeys_Click" DockPanel.Dock="Right" Background="#0284C7" FontWeight="SemiBold" Padding="14,7"/>
+            </DockPanel>
+          </StackPanel>
+        </GroupBox>
+
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Footer Controls -->
+    <Border Grid.Row="2" Background="{StaticResource CardBackground}" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,12,0,0">
+      <DockPanel VerticalAlignment="Center">
+        <Button x:Name="StartButton" Content="●  Kaydı Başlat" Background="{StaticResource AccentColor}" Foreground="White" FontWeight="Bold" FontSize="14" Padding="24,10" DockPanel.Dock="Right" Click="Start_Click"/>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock x:Name="StatusText" Text="Kayda hazır. Kaydedilen dosyalar seçtiğiniz klasörde saklanacaktır." Foreground="{StaticResource SubText}" FontSize="12" TextWrapping="Wrap"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+  </Grid>
+</Window>
